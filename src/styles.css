@@ -1,0 +1,888 @@
+/* Your classes start with lagx- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(lagx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(lagx);
+@import '@pterodactyl/sdk/theme.css';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.lagx-page,
+.lagx-ask {
+    --lagx-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --lagx-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+/* The panel leaves room for its closing button on the right of a title. In Arabic that is where the title begins. */
+[role='dialog'][data-lag='rtl'] h2 {
+    padding-inline: 0 1rem;
+}
+
+/* The panel's dialog sets its text to the left, in Arabic too. */
+[role='dialog'][data-lag] h2,
+.lagx-ask {
+    text-align: start;
+}
+.light :is(.lagx-page, .lagx-ask) {
+    --lagx-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.lagx-page :is(button, label, h2, h3, h4),
+[role='dialog'][data-lag] :is(button, label, h2, h3, h4) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+.lagx-page [role='alert']:has(> svg, > * > svg) {
+    background: none;
+}
+.lagx-page .lagx-text,
+[role='dialog'][data-lag] .lagx-text {
+    border-color: var(--border);
+    background: none;
+    color: var(--foreground);
+}
+
+.lagx-page,
+.lagx-stack,
+.lagx-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+/* Cards of the panel keep their own box; what is in them gets room. */
+.lagx-stack > * > * {
+    min-width: 0;
+}
+.lagx-stack :is(.lagx-quiet, label) + :is(div, ul, ol, form, input, button, p) {
+    margin-top: 0.5rem;
+}
+.lagx-part {
+    animation: lagx-in 160ms ease-out;
+}
+@keyframes lagx-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.lagx-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.lagx-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--lagx-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.lagx-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.lagx-tab:hover,
+.lagx-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.lagx-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+
+.lagx-quiet {
+    color: var(--lagx-quiet);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.lagx-wrong {
+    color: var(--lagx-bad);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.lagx-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.lagx-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.lagx-dot-good {
+    background: var(--success, #3fa66a);
+}
+.lagx-dot-warn {
+    background: var(--warning, #c8912e);
+}
+.lagx-dot-bad {
+    background: var(--destructive);
+}
+.lagx-problem,
+.lagx-bar,
+.lagx-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.lagx-bar > :is(input, div):first-child,
+.lagx-bar > input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+}
+.lagx-grow {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.lagx-grow > .lagx-tag {
+    margin-inline-start: 0.75rem;
+}
+.lagx-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 2.5rem;
+}
+.lagx-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--lagx-quiet);
+}
+
+/* Small quiet buttons and the ones that are only a sign */
+.lagx-small,
+.lagx-picks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.lagx-stack > .lagx-small {
+    align-self: start;
+}
+.lagx-small:hover:enabled,
+.lagx-picks button:hover:enabled {
+    border-color: var(--muted-foreground);
+}
+.lagx-small:active:enabled,
+.lagx-picks button:active:enabled {
+    transform: scale(0.97);
+}
+.lagx-small:disabled,
+.lagx-picks button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.lagx-picks button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.lagx-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* Lists */
+.lagx-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.375rem;
+    border-top: 1px solid var(--border);
+}
+.lagx-list li:first-child {
+    border-top: 0;
+}
+.lagx-list .lagx-dot {
+    margin: 0;
+}
+.lagx-list li > span:not([class]) {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.lagx-scroll {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+.lagx-list strong {
+    font-weight: 600;
+}
+.lagx-was {
+    font-size: 0.875rem;
+    color: var(--lagx-quiet);
+}
+
+/* The overview: four facts in a row, two on a phone */
+
+/* The sandbox form */
+.lagx-field {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+@media (min-width: 720px) {
+    .lagx-field {
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        align-items: start;
+    }
+}
+.lagx-about {
+    min-width: 0;
+}
+.lagx-about label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+.lagx-control {
+    min-width: 0;
+}
+.lagx-control input {
+    width: 100%;
+}
+
+/* What is not saved yet stays in reach */
+.lagx-save {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+.lagx-save > span:first-child {
+    margin-inline-end: auto;
+}
+.lagx-answer {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.lagx-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-block: 0.5rem;
+}
+/* A flag begins with a hyphen: it is not cut there. */
+.lagx-answer > span {
+    display: inline-block;
+    margin-inline-end: 1ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lagx-page *,
+    .lagx-ask * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Every button can be hit with a finger */
+.lagx-page button,
+.lagx-ask button {
+    min-height: 2.5rem;
+}
+.lagx-moving progress {
+    appearance: none;
+    display: block;
+    background: var(--background);
+    width: 100%;
+    height: 0.5rem;
+    margin-block: 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    accent-color: var(--primary);
+}
+.lagx-moving progress::-webkit-progress-bar {
+    background: var(--background);
+}
+.lagx-moving progress::-webkit-progress-value {
+    background: var(--primary);
+}
+.lagx-moving progress::-moz-progress-bar {
+    background: var(--primary);
+}
+
+/* Lists of worlds, people, mods */
+.lagx-rows > li {
+    border-top: 1px solid var(--border);
+    padding-block: 0.75rem;
+}
+.lagx-rows > li:first-child {
+    border-top: 0;
+}
+.lagx-row > .lagx-dot {
+    margin: 0;
+}
+.lagx-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.lagx-doing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.lagx-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.lagx-line > label {
+    font-weight: 500;
+}
+.lagx-line input:not([type='checkbox']) {
+    width: 100%;
+}
+
+/* On small screens a theme may keep a bar of its own at the bottom of the window, Roost does. */
+@media (max-width: 1023px) {
+    .lagx-save {
+        bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    }
+}
+
+/* What follows a row, a list or a field in a card keeps its distance. A dialog and a form in columns have a gap of their own. */
+.lagx-stack :is(.lagx-row, .lagx-rows, .lagx-bar, .lagx-line, .lagx-moving) + :not(.lagx-ask > *, .lagx-stack > *, .lagx-rows > *, .lagx-row > *, .lagx-grow > *) {
+    margin-top: 0.75rem;
+}
+.lagx-title > .lagx-tag {
+    margin-inline-start: 0.75rem;
+}
+.lagx-line > .lagx-quiet {
+    margin-top: 0;
+}
+.lagx-line > button {
+    align-self: flex-start;
+}
+.lagx-row .lagx-quiet.lagx-cap::first-letter {
+    text-transform: uppercase;
+}
+.lagx-quiet:empty {
+    display: none;
+}
+
+/* What is being done right now, above the tabs' content */
+.lagx-pairs {
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    margin-block: 0.5rem;
+}
+.lagx-pairs dt {
+    color: var(--lagx-quiet);
+    font-size: 0.875rem;
+}
+.lagx-pairs dd {
+    overflow-wrap: anywhere;
+}
+.lagx-small[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.lagx-ask > button {
+    align-self: start;
+}
+
+.lagx-page button + .lagx-quiet {
+    margin-block-start: 0.75rem;
+}
+.lagx-small {
+    flex: none;
+    white-space: nowrap;
+}
+.lagx-page p + .lagx-ask {
+    margin-top: 0.75rem;
+}
+.lagx-part .lagx-line {
+    max-width: 32rem;
+}
+/* Two fields side by side begin at the same height. */
+.lagx-page .lagx-stack .lagx-pairs > .lagx-line,
+.lagx-ask .lagx-pairs > .lagx-line {
+    margin-top: 0;
+}
+
+/* The answer at the top of the page */
+.lagx-verdict {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+.lagx-verdict > .lagx-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    margin: 0.5rem 0 0;
+}
+.lagx-verdict h2 {
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.lagx-verdict + .lagx-pairs {
+    margin-top: 1rem;
+}
+.lagx-pairs dd {
+    font-variant-numeric: tabular-nums;
+}
+
+/* One tick: the box is what it may take, what fills it stands inside, the rest reaches out at the end */
+.lagx-page {
+    --lagx-entities: #d9874a;
+    --lagx-blocks: #b8a24a;
+    --lagx-chunks: #5f9a76;
+    --lagx-redstone: #c25b54;
+    --lagx-spawning: #8c7bb8;
+    --lagx-players: #5b93b5;
+    --lagx-saving: #7d8a5c;
+    --lagx-functions: #a56f8f;
+    --lagx-plugin: #4f7fc0;
+    --lagx-rest: color-mix(in oklab, var(--muted-foreground) 55%, var(--card));
+}
+.lagx-tick-field {
+    position: relative;
+    height: 4.5rem;
+    margin-block: 0.5rem;
+}
+.lagx-tick-room {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--background);
+}
+.lagx-tick-fill {
+    position: absolute;
+    inset-block: 0.5rem;
+    inset-inline-start: 0;
+    display: flex;
+    gap: 2px;
+    padding-inline: 0.5rem;
+    overflow: visible;
+    animation: lagx-fill 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform-origin: left;
+}
+[dir='rtl'] .lagx-tick-fill {
+    transform-origin: right;
+}
+@keyframes lagx-fill {
+    from {
+        transform: scaleX(0.02);
+    }
+}
+.lagx-page .lagx-tick-part {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 3px;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0.25rem;
+    color: #14110d;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    container-type: inline-size;
+    transition: opacity 140ms ease-out;
+}
+button.lagx-tick-part {
+    cursor: pointer;
+}
+.lagx-tick-part > span {
+    display: none;
+    text-align: start;
+    padding-inline: 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.lagx-tick-part > .lagx-tick-after {
+    text-align: end;
+}
+@container (min-width: 5rem) {
+    .lagx-tick-part > span {
+        display: block;
+    }
+}
+.lagx-tick-part:first-child {
+    border-start-start-radius: 0.5rem;
+    border-end-start-radius: 0.5rem;
+}
+.lagx-tick-part:last-child {
+    border-start-end-radius: 0.5rem;
+    border-end-end-radius: 0.5rem;
+}
+.lagx-tick-chosen > [aria-pressed='false'] {
+    opacity: 0.6;
+}
+.lagx-tick-part:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+    overflow: visible;
+}
+.lagx-is-entities { background: var(--lagx-entities); }
+.lagx-is-blocks { background: var(--lagx-blocks); }
+.lagx-is-chunks { background: var(--lagx-chunks); }
+.lagx-is-redstone { background: var(--lagx-redstone); }
+.lagx-is-spawning { background: var(--lagx-spawning); }
+.lagx-is-players { background: var(--lagx-players); }
+.lagx-is-saving { background: var(--lagx-saving); }
+.lagx-is-functions { background: var(--lagx-functions); }
+.lagx-is-plugin-0 { background: var(--lagx-plugin); }
+.lagx-is-plugin-1 { background: color-mix(in oklab, var(--lagx-plugin) 70%, white); }
+.lagx-is-plugin-2 { background: color-mix(in oklab, var(--lagx-plugin) 75%, black); }
+.lagx-is-rest { background: var(--lagx-rest); }
+.lagx-is-total { background: var(--primary); }
+/* What does not fit: a line under and over it, in the colour of what is wrong */
+.lagx-tick-over {
+    position: absolute;
+    inset-block: 0;
+    pointer-events: none;
+    border-block: 2px solid var(--destructive);
+}
+.lagx-tick-end {
+    position: absolute;
+    inset-block: -0.25rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--foreground);
+    pointer-events: none;
+}
+.lagx-tick-scale,
+.lagx-chart-scale,
+.lagx-chart figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    color: var(--lagx-quiet);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+.lagx-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    column-gap: 1.5rem;
+    margin-top: 0.75rem;
+}
+.lagx-legend button {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    text-align: start;
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+}
+.lagx-legend button[aria-pressed='true'] .lagx-legend-name {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.lagx-legend-name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.lagx-legend .lagx-tag {
+    min-width: 2.75rem;
+    justify-content: flex-end;
+}
+.lagx-swatch {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 0.25rem;
+}
+.lagx-tick-about {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    animation: lagx-in 160ms ease-out;
+}
+.lagx-bars {
+    display: grid;
+    gap: 0.375rem;
+    width: 100%;
+    max-width: 36rem;
+}
+.lagx-bars li {
+    display: grid;
+    grid-template-columns: minmax(0, 10rem) minmax(2rem, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.lagx-bar-line {
+    display: flex;
+    height: 0.5rem;
+}
+.lagx-bar-line > span {
+    border-radius: 0.25rem;
+}
+
+/* The small chart */
+.lagx-chart {
+    margin: 0;
+}
+.lagx-chart svg {
+    display: block;
+    width: 100%;
+    height: 7rem;
+    margin-block: 0.5rem;
+}
+.lagx-chart path,
+.lagx-chart line {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+}
+.lagx-chart-path {
+    stroke: var(--primary);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.lagx-chart-line {
+    stroke: var(--muted-foreground);
+    stroke-dasharray: 4 4;
+}
+.lagx-chart-at {
+    stroke: var(--foreground);
+}
+
+.lagx-reason {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+}
+.lagx-reason > .lagx-small {
+    margin-top: 0.5rem;
+}
+.lagx-reason p,
+.lagx-points,
+.lagx-verdict p {
+    overflow-wrap: anywhere;
+}
+.lagx-points {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+}
+.lagx-switches {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+.lagx-place {
+    font-size: 0.8125rem;
+}
+.lagx-control {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+/* Before and after */
+.lagx-table {
+    width: 100%;
+    margin-block: 1rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+.lagx-table :is(th, td) {
+    padding-block: 0.625rem;
+    padding-inline-end: 0.75rem;
+    border-top: 1px solid var(--border);
+    text-align: start;
+    font-weight: 400;
+}
+.lagx-table thead th {
+    border-top: 0;
+    color: var(--lagx-quiet);
+    font-size: 0.875rem;
+}
+.lagx-table td:last-child {
+    font-weight: 600;
+}
+.lagx-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* The last days, and in them the slow moments */
+.lagx-days {
+    display: grid;
+    gap: 0.25rem;
+    margin-block: 0.75rem;
+}
+.lagx-day {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+}
+.lagx-track {
+    position: relative;
+    height: 2.5rem;
+}
+.lagx-track::before {
+    content: '';
+    position: absolute;
+    inset: 1rem 0;
+    border-radius: 0.25rem;
+    background: var(--border);
+}
+.lagx-piece {
+    position: absolute;
+    inset-block: 1rem;
+    width: 2.09%;
+    background: color-mix(in oklab, var(--success, #3fa66a) 45%, var(--card));
+}
+.lagx-piece-some {
+    background: color-mix(in oklab, var(--warning, #c8912e) 60%, var(--card));
+}
+.lagx-piece-high {
+    background: color-mix(in oklab, var(--destructive) 60%, var(--card));
+}
+.lagx-page .lagx-mark {
+    position: absolute;
+    inset-block: 0;
+    width: 1.5rem;
+    min-height: 0;
+    margin-inline-start: -0.75rem;
+    cursor: pointer;
+}
+.lagx-mark::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.375rem;
+    inset-inline: 0.5rem;
+    border-radius: 0.25rem;
+    background: var(--destructive);
+    box-shadow: 0 0 0 2px var(--card);
+    transition: transform 140ms ease-out;
+}
+.lagx-mark:hover::before {
+    transform: scaleY(1.15);
+}
+.lagx-mark[aria-pressed='true'] {
+    z-index: 1;
+}
+.lagx-mark[aria-pressed='true']::before {
+    inset-block: 0;
+    background: var(--foreground);
+}
+.lagx-mark:focus-visible {
+    z-index: 2;
+    outline: 2px solid var(--foreground);
+    outline-offset: 1px;
+    border-radius: 0.375rem;
+}
+.lagx-hours > div {
+    display: flex;
+    justify-content: space-between;
+    color: var(--lagx-quiet);
+    font-size: 0.75rem;
+}
+.lagx-lines {
+    max-height: 18rem;
+    margin-top: 0.5rem;
+    padding: 0.75rem;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--background);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    text-align: left;
+}
+.lagx-lines li {
+    overflow-wrap: anywhere;
+}
+.lagx-lines time {
+    color: var(--lagx-quiet);
+}
+.lagx-line-now {
+    font-weight: 600;
+}
+.lagx-stack h3.lagx-title {
+    margin-top: 1rem;
+}
+.lagx-reason > h3.lagx-title {
+    margin-top: 0;
+}
+@media (max-width: 640px) {
+    .lagx-day {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    .lagx-hours > span:first-child {
+        display: none;
+    }
+    .lagx-hours span:nth-child(even) {
+        display: none;
+    }
+}
+.lagx-field:first-child {
+    border-top: 0;
+    padding-top: 0.25rem;
+}
+.lagx-tick {
+    margin-bottom: 0.75rem;
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "games": ["minecraft-java"],
+  "closing": "stays",
+  "limits": {
+    "watch": { "type": "switch", "default": true },
+    "closer": { "type": "switch", "default": true }
+  }
+}

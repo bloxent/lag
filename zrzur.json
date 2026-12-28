@@ -1,0 +1,6 @@
+{
+    "version": 1,
+    "kinds": [
+        {"id": "slow", "group": "servers", "for": ["person", "event"], "on": true, "mail": false}
+    ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "lag",
+  "name": "Lag",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Why is my Minecraft server slow, and what do I do? One clear answer, a picture of what fills each tick, the causes with their evidence, speed settings as a form with a way back, measurements before and after, and the slow moments of the last days.",
+  "provider": "Lag\\LagProvider",
+  "autoload": { "Lag\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.4", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "lagx",
+    "screens": [
+      { "id": "main", "area": "server", "path": "lag", "permission": ["ext.lag.view"], "nav": { "label": "Lag", "icon": "gauge", "order": 42 }, "when": { "runtime": true } },
+      { "id": "owner", "area": "admin", "path": "lag", "nav": { "label": "Lag", "icon": "gauge", "order": 61 } }
+    ]
+  }
+}
