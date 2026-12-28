@@ -2,7 +2,7 @@
 
 Why is my Minecraft server slow, and what do I do about it? One page that answers both, from what your own server shows.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![One tick of a slow server as a bar: creatures and a plugin fill it, and the end reaches out past the 50 milliseconds](art/page.webp)
 
@@ -87,13 +87,13 @@ The line of the last days, and one of its moments with everything that was going
 
 ## Install
 
-    byp install https://github.com/byteprinthq/lag
+    blx install https://github.com/bloxent/lag
 
-You need Pterodactyl v2 with PHP 8.4, and [byp](https://github.com/byteprinthq/byteprint). Without byp: take the `.byp` file from the newest release, rename it to
+You need Pterodactyl v2 with PHP 8.4, and [blx](https://github.com/bloxent/bloxent). Without blx: take the `.blx` file from the newest release, rename it to
 `.pteroext` and upload it under Admin, Extensions. The queue worker and the scheduler of the panel have to run, as the panel itself needs them.
 
 Seven languages: English, Arabic, German, French, Spanish, Russian, Chinese. The panel takes the word in its menu from the package, so that one stays
-English unless the extension [Languages](https://github.com/byteprinthq/languages) is installed.
+English unless the extension [Languages](https://github.com/bloxent/languages) is installed.
 
 The page shows itself where the egg can ask for the EULA of Minecraft, or where the egg is named after one of the programs and starts Java. If yours is none
 of these, name your eggs in the settings of the extension.
@@ -179,7 +179,7 @@ Good to know:
 
 ## Remove it
 
-    byp remove lag
+    blx remove lag
 
 Removing it clears its tables in the panel's database: slow moments, measurements and the list of changes. If you switched it off first, they stay, for the
 next time you install it.
@@ -188,11 +188,11 @@ Settings you changed stay as they are. Bring them back first if you want the old
 
 ## Tests
 
-    bash tests/run.sh byteprint-lag        units, then every route on a real panel and node with a pretended server
+    bash tests/run.sh <panel>        units, then every route on a real panel and node with a pretended server
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com/), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com/), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -206,3 +206,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.

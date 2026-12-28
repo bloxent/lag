@@ -1,6 +1,5 @@
 import { Card, http, PageContentBlock, PageHeading, Spinner } from '@pterodactyl/sdk';
 import { useQuery } from '@tanstack/react-query';
-import Credit from './Credit';
 import { answered } from './here';
 import { Dot, Name, Pending, Quiet } from './ui';
 import { ago, gigabytes, listed, number, percent, useWords } from './words';
@@ -63,7 +62,6 @@ export default function Owner() {
                     </div>
                 )}
             </div>
-            <Credit />
         </PageContentBlock>
     );
 }

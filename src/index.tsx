@@ -3,11 +3,12 @@ import { definePterodactylExtension, http } from '@pterodactyl/sdk';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { answered, hereQuery } from './here';
 import { useOpen, useSaid } from './plans';
+import { named } from './named';
 
 export default definePterodactylExtension({
     setup({ screens }) {
-        screens.register('owner', () => import('./Owner'));
-        screens.register('main', () => import('./Page'), {
+        screens.register('owner', named(() => import('./Owner')));
+        screens.register('main', named(() => import('./Page')), {
             visible: function useVisible({ server }) {
                 const open = useOpen('lag', server);
                 const uuid = server?.attributes.uuid;

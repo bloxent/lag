@@ -2,7 +2,6 @@ import { PageHeading, ServerContentBlock, Spinner, useServerPermission } from '@
 import { useEffect, type ComponentType } from 'react';
 import { useAddress } from './address';
 import { Compare } from './Compare';
-import Credit from './Credit';
 import { Now } from './Now';
 import { Settings } from './Settings';
 import { Watch } from './Watch';
@@ -63,7 +62,6 @@ export default function Page() {
                     <Part go={go} />
                 </div>
             </div>
-            <Credit />
         </ServerContentBlock>
     );
 }
